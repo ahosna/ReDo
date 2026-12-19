@@ -1,0 +1,17 @@
+version: 2
+updates:
+  - package-ecosystem: bundler
+    directory: "/redo-web"
+    schedule:
+      interval: daily
+    labels: [dependencies]
+  - package-ecosystem: npm
+    directory: "/redo-web"
+    schedule:
+      interval: daily
+    labels: [dependencies]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    labels: [dependencies]
