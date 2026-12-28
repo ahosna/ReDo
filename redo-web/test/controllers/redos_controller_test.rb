@@ -17,7 +17,7 @@ class RedosControllerTest < ActionDispatch::IntegrationTest
 
   test "should create redo" do
     assert_difference('Redo.count') do
-      post redos_url, params: { redo: { key: @redo.key, type: @redo.type, version: @redo.version } }
+      post redos_url, params: { redo: { shared_key: @redo.shared_key, hw_type: @redo.hw_type, version: @redo.version } }
     end
 
     assert_redirected_to redo_url(Redo.last)
@@ -34,7 +34,7 @@ class RedosControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update redo" do
-    patch redo_url(@redo), params: { redo: { key: @redo.key, type: @redo.type, version: @redo.version } }
+    patch redo_url(@redo), params: { redo: { shared_key: @redo.shared_key, hw_type: @redo.hw_type, version: @redo.version } }
     assert_redirected_to redo_url(@redo)
   end
 

@@ -69,6 +69,6 @@ class FacesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def face_params
-      params.require(:face).permit(:redo_id, :face_id, :text, :status)
+      params.require(:face).permit(:redo_id, :text, :status)
     end
 end

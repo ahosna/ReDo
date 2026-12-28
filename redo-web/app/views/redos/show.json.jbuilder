@@ -1,1 +1,1 @@
-json.partial! "redos/redo", redo: @redo
+json.partial! "redos/redo", redo_record: @redo

@@ -1,4 +1,4 @@
-class CreateRedos < ActiveRecord::Migration[6.1]
+class CreateRedos < ActiveRecord::Migration[8.1]
   def change
     create_table :redos do |t|
       t.integer :hw_type

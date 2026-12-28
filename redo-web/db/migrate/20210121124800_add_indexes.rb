@@ -1,4 +1,4 @@
-class AddIndexes < ActiveRecord::Migration[6.1]
+class AddIndexes < ActiveRecord::Migration[8.1]
   def change
     add_reference :faces, :redo, foreign_key: true
     add_reference :redos, :redo, foreign_key: true

@@ -1,4 +1,4 @@
-class CreateRotations < ActiveRecord::Migration[6.1]
+class CreateRotations < ActiveRecord::Migration[8.1]
   def change
     create_table :rotations do |t|
       t.timestamps

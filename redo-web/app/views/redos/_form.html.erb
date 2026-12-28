@@ -1,10 +1,10 @@
-<%= form_with(model: redo) do |form| %>
-  <% if redo.errors.any? %>
+<%= form_with(model: redo_record) do |form| %>
+  <% if redo_record.errors.any? %>
     <div id="error_explanation">
-      <h2><%= pluralize(redo.errors.count, "error") %> prohibited this redo from being saved:</h2>
+      <h2><%= pluralize(redo_record.errors.count, "error") %> prohibited this redo from being saved:</h2>
 
       <ul>
-        <% redo.errors.each do |error| %>
+        <% redo_record.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
       </ul>
@@ -12,8 +12,8 @@
   <% end %>
 
   <div class="field">
-    <%= form.label :type %>
-    <%= form.text_field :type %>
+    <%= form.label :hw_type %>
+    <%= form.text_field :hw_type %>
   </div>
 
   <div class="field">
@@ -22,8 +22,8 @@
   </div>
 
   <div class="field">
-    <%= form.label :key %>
-    <%= form.text_area :key %>
+    <%= form.label :shared_key %>
+    <%= form.text_area :shared_key %>
   </div>
 
   <div class="actions">

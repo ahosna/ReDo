@@ -27,7 +27,7 @@ production:
   host: localhost
   pool: 15
   username: redo_web
-  password: <%= ENV.fetch("DB_PASSWORD") { '' } %>
+  password: <%= ENV["REDO_WEB_DATABASE_PASSWORD"] %>
 
 migration:
   adapter: postgresql
@@ -36,4 +36,4 @@ migration:
   host: localhost
   pool: 5
   username: redo_db_master
-  password: <%= ENV.fetch("DB_PASSWORD") { '' } %>
+  password: <%= ENV["REDO_DB_MASTER_PASSWORD"] %>

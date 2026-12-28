@@ -13,9 +13,6 @@ class FacesTest < ApplicationSystemTestCase
   test "creating a Face" do
     visit faces_url
     click_on "New Face"
-
-    fill_in "Face", with: @face.face_id
-    fill_in "Redo", with: @face.redo_id
     fill_in "Status", with: @face.status
     fill_in "Text", with: @face.text
     click_on "Create Face"
@@ -27,9 +24,6 @@ class FacesTest < ApplicationSystemTestCase
   test "updating a Face" do
     visit faces_url
     click_on "Edit", match: :first
-
-    fill_in "Face", with: @face.face_id
-    fill_in "Redo", with: @face.redo_id
     fill_in "Status", with: @face.status
     fill_in "Text", with: @face.text
     click_on "Update Face"

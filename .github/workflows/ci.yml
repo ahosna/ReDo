@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: redo-web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0.10"
+          bundler-cache: true
+          working-directory: redo-web
+      - name: Audit gems
+        run: |
+          bundle exec bundler-audit update
+          bundle exec bundler-audit check
+      - name: Brakeman
+        run: bundle exec brakeman --no-pager -q -w2
+      - name: Prepare test database
+        run: bin/rails db:prepare
+        env:
+          RAILS_ENV: test
+      - name: Test
+        run: bin/rails test

@@ -1,4 +1,4 @@
-class CreateFaces < ActiveRecord::Migration[6.1]
+class CreateFaces < ActiveRecord::Migration[8.1]
   def change
     create_table :faces do |t|
       t.text :text

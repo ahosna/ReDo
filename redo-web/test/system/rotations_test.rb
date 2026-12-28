@@ -13,9 +13,6 @@ class RotationsTest < ApplicationSystemTestCase
   test "creating a Rotation" do
     visit rotations_url
     click_on "New Rotation"
-
-    fill_in "Face", with: @rotation.face
-    fill_in "Redo", with: @rotation.redo_id
     click_on "Create Rotation"
 
     assert_text "Rotation was successfully created"
@@ -25,9 +22,6 @@ class RotationsTest < ApplicationSystemTestCase
   test "updating a Rotation" do
     visit rotations_url
     click_on "Edit", match: :first
-
-    fill_in "Face", with: @rotation.face
-    fill_in "Redo", with: @rotation.redo_id
     click_on "Update Rotation"
 
     assert_text "Rotation was successfully updated"

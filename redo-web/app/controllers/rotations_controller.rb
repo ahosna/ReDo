@@ -69,6 +69,6 @@ class RotationsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def rotation_params
-      params.require(:rotation).permit(:face, :redo_id)
+      params.fetch(:rotation, {}).permit()
     end
 end

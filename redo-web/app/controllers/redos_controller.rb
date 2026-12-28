@@ -69,6 +69,6 @@ class RedosController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def redo_params
-      params.require(:redo).permit(:type, :version, :key)
+      params.require(:redo).permit(:hw_type, :version, :shared_key, :serial, :redo_id, :face_id)
     end
 end

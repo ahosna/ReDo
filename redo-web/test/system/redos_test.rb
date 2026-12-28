@@ -14,8 +14,8 @@ class RedosTest < ApplicationSystemTestCase
     visit redos_url
     click_on "New Redo"
 
-    fill_in "Key", with: @redo.key
-    fill_in "Type", with: @redo.type
+    fill_in "Shared key", with: @redo.shared_key
+    fill_in "Hw type", with: @redo.hw_type
     fill_in "Version", with: @redo.version
     click_on "Create Redo"
 
@@ -27,8 +27,8 @@ class RedosTest < ApplicationSystemTestCase
     visit redos_url
     click_on "Edit", match: :first
 
-    fill_in "Key", with: @redo.key
-    fill_in "Type", with: @redo.type
+    fill_in "Shared key", with: @redo.shared_key
+    fill_in "Hw type", with: @redo.hw_type
     fill_in "Version", with: @redo.version
     click_on "Update Redo"
 

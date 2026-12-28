@@ -10,13 +10,12 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_01_25_222546) do
-
+ActiveRecord::Schema[8.1].define(version: 2021_01_25_222546) do
   create_table "faces", force: :cascade do |t|
     t.text "text"
     t.integer "status"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "redo_id"
     t.index ["redo_id"], name: "index_faces_on_redo_id"
   end
@@ -25,8 +24,8 @@ ActiveRecord::Schema.define(version: 2021_01_25_222546) do
     t.integer "hw_type"
     t.integer "version"
     t.text "shared_key"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "redo_id"
     t.integer "face_id"
     t.string "serial"
@@ -35,8 +34,8 @@ ActiveRecord::Schema.define(version: 2021_01_25_222546) do
   end
 
   create_table "rotations", force: :cascade do |t|
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   add_foreign_key "faces", "redos"

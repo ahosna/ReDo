@@ -5,22 +5,22 @@
 <table>
   <thead>
     <tr>
-      <th>Type</th>
+      <th>Hw type</th>
       <th>Version</th>
-      <th>Key</th>
+      <th>Shared key</th>
       <th colspan="3"></th>
     </tr>
   </thead>
 
   <tbody>
-    <% @redos.each do |redo| %>
+    <% @redos.each do |redo_record| %>
       <tr>
-        <td><%= redo.type %></td>
-        <td><%= redo.version %></td>
-        <td><%= redo.key %></td>
-        <td><%= link_to 'Show', redo %></td>
-        <td><%= link_to 'Edit', edit_redo_path(redo) %></td>
-        <td><%= link_to 'Destroy', redo, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        <td><%= redo_record.hw_type %></td>
+        <td><%= redo_record.version %></td>
+        <td><%= redo_record.shared_key %></td>
+        <td><%= link_to 'Show', redo_record %></td>
+        <td><%= link_to 'Edit', edit_redo_path(redo_record) %></td>
+        <td><%= link_to 'Destroy', redo_record, data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' } %></td>
       </tr>
     <% end %>
   </tbody>

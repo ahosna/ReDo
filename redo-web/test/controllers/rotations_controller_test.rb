@@ -17,7 +17,7 @@ class RotationsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create rotation" do
     assert_difference('Rotation.count') do
-      post rotations_url, params: { rotation: { face: @rotation.face, redo_id: @rotation.redo_id } }
+      post rotations_url, params: { rotation: {} }
     end
 
     assert_redirected_to rotation_url(Rotation.last)
@@ -34,7 +34,7 @@ class RotationsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update rotation" do
-    patch rotation_url(@rotation), params: { rotation: { face: @rotation.face, redo_id: @rotation.redo_id } }
+    patch rotation_url(@rotation), params: { rotation: {} }
     assert_redirected_to rotation_url(@rotation)
   end
 

@@ -17,7 +17,7 @@ class FacesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create face" do
     assert_difference('Face.count') do
-      post faces_url, params: { face: { face_id: @face.face_id, redo_id: @face.redo_id, status: @face.status, text: @face.text } }
+      post faces_url, params: { face: { redo_id: @face.redo_id, status: @face.status, text: @face.text } }
     end
 
     assert_redirected_to face_url(Face.last)
@@ -34,7 +34,7 @@ class FacesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update face" do
-    patch face_url(@face), params: { face: { face_id: @face.face_id, redo_id: @face.redo_id, status: @face.status, text: @face.text } }
+    patch face_url(@face), params: { face: { redo_id: @face.redo_id, status: @face.status, text: @face.text } }
     assert_redirected_to face_url(@face)
   end
 
