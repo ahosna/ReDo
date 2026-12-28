@@ -16,7 +16,7 @@ class RotationsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create rotation" do
-    assert_difference('Rotation.count') do
+    assert_difference("Rotation.count") do
       post rotations_url, params: { rotation: {} }
     end
 
@@ -39,7 +39,7 @@ class RotationsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should destroy rotation" do
-    assert_difference('Rotation.count', -1) do
+    assert_difference("Rotation.count", -1) do
       delete rotation_url(@rotation)
     end
 

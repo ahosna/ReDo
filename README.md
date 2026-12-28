@@ -10,13 +10,21 @@ production. Database passwords come from the environment:
 `REDO_WEB_DATABASE_PASSWORD` for production and
 `REDO_DB_MASTER_PASSWORD` for the migration environment.
 
+Use `bin/redo` from the repo root, the same wrapper pattern as
+moolance `bin/moo`:
+
 ```
-cd redo-web
-bundle install
-bin/rails db:prepare
-bin/rails test
-bin/rails server
+bin/redo setup     # install gems, prepare the development database
+bin/redo server    # run the development server
+bin/redo console   # Rails console
+bin/redo test      # prepare the test database, run the test suite
+bin/redo lint      # RuboCop, extra args pass through (bin/redo lint -a)
+bin/redo audit     # bundler-audit and Brakeman
+bin/redo check     # lint, audit and test, same gates as CI
 ```
+
+CI runs RuboCop, bundler-audit, Brakeman and the test suite on every
+push to master and every pull request.
 
 ## Tracking
 

@@ -1,5 +1,5 @@
 class RedosController < ApplicationController
-  before_action :set_redo, only: [:show, :edit, :update, :destroy]
+  before_action :set_redo, only: [ :show, :edit, :update, :destroy ]
 
   # GET /redos
   # GET /redos.json
@@ -28,7 +28,7 @@ class RedosController < ApplicationController
 
     respond_to do |format|
       if @redo.save
-        format.html { redirect_to @redo, notice: 'Redo was successfully created.' }
+        format.html { redirect_to @redo, notice: "Redo was successfully created." }
         format.json { render :show, status: :created, location: @redo }
       else
         format.html { render :new }
@@ -42,7 +42,7 @@ class RedosController < ApplicationController
   def update
     respond_to do |format|
       if @redo.update(redo_params)
-        format.html { redirect_to @redo, notice: 'Redo was successfully updated.' }
+        format.html { redirect_to @redo, notice: "Redo was successfully updated." }
         format.json { render :show, status: :ok, location: @redo }
       else
         format.html { render :edit }
@@ -56,7 +56,7 @@ class RedosController < ApplicationController
   def destroy
     @redo.destroy
     respond_to do |format|
-      format.html { redirect_to redos_url, notice: 'Redo was successfully destroyed.' }
+      format.html { redirect_to redos_url, notice: "Redo was successfully destroyed." }
       format.json { head :no_content }
     end
   end

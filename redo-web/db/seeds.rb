@@ -8,4 +8,3 @@
 #   movies = Movie.create([{ name: 'Star Wars' }, { name: 'Lord of the Rings' }])
 #   Character.create(name: 'Luke', movie: movies.first)
 first_redo = Redo.create(hw_type: 'Dodecahedron', version: 1, serial: '42', shared_key: 'pre-shared-key')
-

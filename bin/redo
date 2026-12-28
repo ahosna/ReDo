@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+APP_DIR="$REPO_ROOT/redo-web"
+
+cd "$APP_DIR"
+
+usage() {
+  printf '%s\n' 'Usage: bin/redo {setup|server|console|test|lint|audit|check}'
+  printf '%s\n' \
+    '  setup    install gems and prepare the development database' \
+    '  server   run the redo-web development server' \
+    '  console  open a Rails console' \
+    '  test     prepare the test database and run the test suite' \
+    '  lint     run RuboCop (extra args pass through, e.g. -a)' \
+    '  audit    run bundler-audit and Brakeman' \
+    '  check    lint, audit and test, same gates as CI'
+  exit 1
+}
+
+cmd="${1:-}"
+case "$cmd" in
+  setup)
+    bundle install
+    bin/rails db:prepare
+    echo "✅  redo-web ready. Run bin/redo server."
+    ;;
+  server) exec bin/rails server "${@:2}" ;;
+  console) exec bin/rails console "${@:2}" ;;
+  test)
+    RAILS_ENV=test bin/rails db:prepare
+    bin/rails test "${@:2}"
+    ;;
+  lint) bundle exec rubocop "${@:2}" ;;
+  audit)
+    bundle exec bundler-audit update
+    bundle exec bundler-audit check
+    bundle exec brakeman --no-pager -q -w2
+    ;;
+  check)
+    bundle exec rubocop
+    bundle exec bundler-audit update
+    bundle exec bundler-audit check
+    bundle exec brakeman --no-pager -q -w2
+    RAILS_ENV=test bin/rails db:prepare
+    bin/rails test
+    echo "✅  All checks passed."
+    ;;
+  *) usage ;;
+esac

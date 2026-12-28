@@ -16,7 +16,7 @@ class FacesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create face" do
-    assert_difference('Face.count') do
+    assert_difference("Face.count") do
       post faces_url, params: { face: { redo_id: @face.redo_id, status: @face.status, text: @face.text } }
     end
 
@@ -39,7 +39,7 @@ class FacesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should destroy face" do
-    assert_difference('Face.count', -1) do
+    assert_difference("Face.count", -1) do
       delete face_url(@face)
     end
 

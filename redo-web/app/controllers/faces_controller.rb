@@ -1,5 +1,5 @@
 class FacesController < ApplicationController
-  before_action :set_face, only: [:show, :edit, :update, :destroy]
+  before_action :set_face, only: [ :show, :edit, :update, :destroy ]
 
   # GET /faces
   # GET /faces.json
@@ -28,7 +28,7 @@ class FacesController < ApplicationController
 
     respond_to do |format|
       if @face.save
-        format.html { redirect_to @face, notice: 'Face was successfully created.' }
+        format.html { redirect_to @face, notice: "Face was successfully created." }
         format.json { render :show, status: :created, location: @face }
       else
         format.html { render :new }
@@ -42,7 +42,7 @@ class FacesController < ApplicationController
   def update
     respond_to do |format|
       if @face.update(face_params)
-        format.html { redirect_to @face, notice: 'Face was successfully updated.' }
+        format.html { redirect_to @face, notice: "Face was successfully updated." }
         format.json { render :show, status: :ok, location: @face }
       else
         format.html { render :edit }
@@ -56,7 +56,7 @@ class FacesController < ApplicationController
   def destroy
     @face.destroy
     respond_to do |format|
-      format.html { redirect_to faces_url, notice: 'Face was successfully destroyed.' }
+      format.html { redirect_to faces_url, notice: "Face was successfully destroyed." }
       format.json { head :no_content }
     end
   end

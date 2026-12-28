@@ -16,7 +16,7 @@ class RedosControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create redo" do
-    assert_difference('Redo.count') do
+    assert_difference("Redo.count") do
       post redos_url, params: { redo: { shared_key: @redo.shared_key, hw_type: @redo.hw_type, version: @redo.version } }
     end
 
@@ -39,7 +39,7 @@ class RedosControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should destroy redo" do
-    assert_difference('Redo.count', -1) do
+    assert_difference("Redo.count", -1) do
       delete redo_url(@redo)
     end
 

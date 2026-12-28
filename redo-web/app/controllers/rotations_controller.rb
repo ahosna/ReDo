@@ -1,5 +1,5 @@
 class RotationsController < ApplicationController
-  before_action :set_rotation, only: [:show, :edit, :update, :destroy]
+  before_action :set_rotation, only: [ :show, :edit, :update, :destroy ]
 
   # GET /rotations
   # GET /rotations.json
@@ -28,7 +28,7 @@ class RotationsController < ApplicationController
 
     respond_to do |format|
       if @rotation.save
-        format.html { redirect_to @rotation, notice: 'Rotation was successfully created.' }
+        format.html { redirect_to @rotation, notice: "Rotation was successfully created." }
         format.json { render :show, status: :created, location: @rotation }
       else
         format.html { render :new }
@@ -42,7 +42,7 @@ class RotationsController < ApplicationController
   def update
     respond_to do |format|
       if @rotation.update(rotation_params)
-        format.html { redirect_to @rotation, notice: 'Rotation was successfully updated.' }
+        format.html { redirect_to @rotation, notice: "Rotation was successfully updated." }
         format.json { render :show, status: :ok, location: @rotation }
       else
         format.html { render :edit }
@@ -56,7 +56,7 @@ class RotationsController < ApplicationController
   def destroy
     @rotation.destroy
     respond_to do |format|
-      format.html { redirect_to rotations_url, notice: 'Rotation was successfully destroyed.' }
+      format.html { redirect_to rotations_url, notice: "Rotation was successfully destroyed." }
       format.json { head :no_content }
     end
   end
