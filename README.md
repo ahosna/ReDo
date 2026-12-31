@@ -5,7 +5,7 @@ MATLAB classifier work, and the redo-web Rails app in `redo-web/`.
 
 ## redo-web
 
-Ruby 4.0.10, Rails 8.1, SQLite in development and test, PostgreSQL in
+Ruby 4.1.0, Rails 8.1, SQLite in development and test, PostgreSQL in
 production. Database passwords come from the environment:
 `REDO_WEB_DATABASE_PASSWORD` for production and
 `REDO_DB_MASTER_PASSWORD` for the migration environment.
